@@ -1,6 +1,6 @@
 # Novilict
 
-[中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md)
+[中文](README.zh.md) · [English](../README.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md)
 
 Novilict aprende perfiles de escritura portátiles a partir de textos de muestra y los aplica a nuevos borradores. Sus 29 especialistas abarcan géneros como la narrativa, la crítica de cine y los informes gubernamentales. La CLI usa Codex para aprender, redactar y revisar.
 
@@ -35,11 +35,11 @@ node bin/novilict.mjs persona import ./shared-persona.json
 
 ## Estructura del repositorio
 
-- Entrada de la CLI · [bin/](bin/)
-- Llamadas al modelo, aprendizaje, redacción, análisis y migración de perfiles · [scripts/](scripts/)
-- 29 especialistas por género y sus habilidades · [agents/](agents/) · [skills/](skills/)
-- Configuración del flujo y del análisis · [workflows/](workflows/) · [config/](config/)
-- Pruebas y formato de intercambio de perfiles · [tests/](tests/) · [docs/](docs/)
+- Entrada de la CLI · [bin/](../bin/)
+- Llamadas al modelo, aprendizaje, redacción, análisis y migración de perfiles · [scripts/](../scripts/)
+- 29 especialistas por género y sus habilidades · [agents/](../agents/) · [skills/](../skills/)
+- Configuración del flujo y del análisis · [workflows/](../workflows/) · [config/](../config/)
+- Pruebas y formato de intercambio de perfiles · [tests/](../tests/) · [docs/](../docs/)
 
 ## Datos privados
 
@@ -47,4 +47,4 @@ Los datos se guardan por defecto en `.novilict/` dentro de tu carpeta personal. 
 
 ## Licencia
 
-[MIT](LICENSE)
+[MIT](../LICENSE)

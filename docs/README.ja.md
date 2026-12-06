@@ -1,6 +1,6 @@
 # Novilict
 
-[中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md)
+[中文](README.zh.md) · [English](../README.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md)
 
 Novilict はサンプル文書から持ち運び可能な執筆ペルソナを学習し、新しい文章に活用します。小説、映画評、行政報告書などを扱う29の専門エージェントを備え、CLI から Codex で学習、執筆、推敲を行えます。
 
@@ -35,11 +35,11 @@ node bin/novilict.mjs persona import ./shared-persona.json
 
 ## リポジトリ構成
 
-- CLI の入口 · [bin/](bin/)
-- モデル呼び出し、学習と執筆、テキスト分析、ペルソナの入出力 · [scripts/](scripts/)
-- 29の文体専門エージェントとスキル · [agents/](agents/) · [skills/](skills/)
-- ワークフローと分析設定 · [workflows/](workflows/) · [config/](config/)
-- テストとペルソナ交換形式 · [tests/](tests/) · [docs/](docs/)
+- CLI の入口 · [bin/](../bin/)
+- モデル呼び出し、学習と執筆、テキスト分析、ペルソナの入出力 · [scripts/](../scripts/)
+- 29の文体専門エージェントとスキル · [agents/](../agents/) · [skills/](../skills/)
+- ワークフローと分析設定 · [workflows/](../workflows/) · [config/](../config/)
+- テストとペルソナ交換形式 · [tests/](../tests/) · [docs/](../docs/)
 
 ## 個人データ
 
@@ -47,4 +47,4 @@ node bin/novilict.mjs persona import ./shared-persona.json
 
 ## ライセンス
 
-[MIT](LICENSE)
+[MIT](../LICENSE)

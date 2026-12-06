@@ -1,12 +1,12 @@
 # Novilict
 
-[中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md)
+[中文](docs/README.zh.md) · [English](README.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md)
 
-从样本文本提炼可携带的作者人格，再用它写新作品。Novilict 通过 29 个文体专家处理小说、影评、公文等材料。终端工作流调用 Codex 完成学习、写作与审稿。
+Novilict learns portable writing personas from sample texts and uses them to draft new work. Its 29 genre specialists cover fiction, film criticism, government reports, and more. The CLI runs learning, drafting, and editing through Codex.
 
-## 开始使用
+## Getting started
 
-需要 Node.js 22.18 或更新版本，以及已登录的 Codex CLI。克隆后无需安装 npm 依赖。
+Use Node.js 22.18 or later and sign in to the Codex CLI. The checkout runs without installing npm dependencies.
 
 ```sh
 git clone https://github.com/Read7/Novilict.git
@@ -14,13 +14,13 @@ cd Novilict
 node bin/novilict.mjs --help
 ```
 
-## 在 AI 中一条指令开始
+## Start with one AI prompt
 
-用支持终端和本地文件的 AI 编程助手打开仓库根目录，粘贴下面的指令并替换路径。
+Open the repository root in an AI coding assistant with terminal and local file access. Paste the prompt below and adjust the paths.
 
-> 阅读 AGENTS.md。用 Novilict 从 ./samples 学习一个名为 demo 的人格，再根据 ./notes.md 写一篇约 1500 字的口播稿。执行命令并告诉我成品路径。
+> Read AGENTS.md. Use Novilict to learn a persona named demo from ./samples, then draft a video script of about 1,500 words from ./notes.md. Run the commands and report the output path.
 
-## 命令行示例
+## CLI examples
 
 ```sh
 node bin/novilict.mjs agents
@@ -31,20 +31,20 @@ node bin/novilict.mjs persona export demo ./demo.json
 node bin/novilict.mjs persona import ./shared-persona.json
 ```
 
-`learn` 接受 UTF-8 `.md`、`.markdown` 或 `.txt` 文件，也支持递归读取目录。默认使用 Codex，可用 `NOVILICT_CODEX` 指定可执行文件，或用 `NOVILICT_RUNNER` 接入其他模型命令。命令完成后会显示结果路径。
+`learn` accepts UTF-8 `.md`, `.markdown`, and `.txt` files or walks a directory recursively. Set `NOVILICT_CODEX` to choose a Codex executable or `NOVILICT_RUNNER` to connect another model command. The CLI prints the result path on completion.
 
-## 目录结构
+## Repository layout
 
-- CLI 入口 · [bin/](bin/)
-- 模型调用、学习与写作流程、文本统计和人格导入导出 · [scripts/](scripts/)
-- 29 个文体专家及其技能 · [agents/](agents/) · [skills/](skills/)
-- 工作流和分析参数 · [workflows/](workflows/) · [config/](config/)
-- 测试与人格交换格式 · [tests/](tests/) · [docs/](docs/)
+- CLI entry point · [bin/](bin/)
+- Model calls, learning and writing workflows, text analysis, and persona exchange · [scripts/](scripts/)
+- 29 genre specialists and their skills · [agents/](agents/) · [skills/](skills/)
+- Workflow and analysis settings · [workflows/](workflows/) · [config/](config/)
+- Tests and persona exchange format · [tests/](tests/) · [docs/](docs/)
 
-## 私人资料
+## Private data
 
-默认保存在用户主目录的 `.novilict/`，可通过 `NOVILICT_DATA_DIR` 指向仓库外的位置。`learning/` 保存样本快照和分析，`personas/` 保存版本化人格，`jobs/` 保存写作中间结果，`products/` 保存最终成品。模型会收到任务所需的文本。分享人格时可单独导出 JSON。
+The default data directory is `.novilict/` under your home directory. Set `NOVILICT_DATA_DIR` to use another location outside the checkout. `learning/` holds sample snapshots and analysis, `personas/` holds versioned personas, `jobs/` holds drafts and intermediate results, and `products/` holds final work. The model receives the text required for the job. Export a persona as JSON to share it separately.
 
-## 许可证
+## License
 
 [MIT](LICENSE)

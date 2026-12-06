@@ -1,6 +1,6 @@
 # Novilict
 
-[中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md)
+[中文](README.zh.md) · [English](../README.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md)
 
 Novilict는 예시 글에서 옮겨 쓸 수 있는 글쓰기 페르소나를 학습하고, 이를 새 원고에 적용합니다. 소설, 영화 평론, 정부 보고서 등을 담당하는 29개 전문 에이전트가 있으며, CLI에서 Codex로 학습, 집필, 교정을 실행합니다.
 
@@ -35,11 +35,11 @@ node bin/novilict.mjs persona import ./shared-persona.json
 
 ## 저장소 구조
 
-- CLI 진입점 · [bin/](bin/)
-- 모델 호출, 학습과 집필, 텍스트 분석, 페르소나 가져오기 및 내보내기 · [scripts/](scripts/)
-- 29개 장르 전문가와 스킬 · [agents/](agents/) · [skills/](skills/)
-- 워크플로와 분석 설정 · [workflows/](workflows/) · [config/](config/)
-- 테스트와 페르소나 교환 형식 · [tests/](tests/) · [docs/](docs/)
+- CLI 진입점 · [bin/](../bin/)
+- 모델 호출, 학습과 집필, 텍스트 분석, 페르소나 가져오기 및 내보내기 · [scripts/](../scripts/)
+- 29개 장르 전문가와 스킬 · [agents/](../agents/) · [skills/](../skills/)
+- 워크플로와 분석 설정 · [workflows/](../workflows/) · [config/](../config/)
+- 테스트와 페르소나 교환 형식 · [tests/](../tests/) · [docs/](../docs/)
 
 ## 개인 데이터
 
@@ -47,4 +47,4 @@ node bin/novilict.mjs persona import ./shared-persona.json
 
 ## 라이선스
 
-[MIT](LICENSE)
+[MIT](../LICENSE)
