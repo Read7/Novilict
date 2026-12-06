@@ -14,11 +14,27 @@ cd Novilict
 node bin/novilict.mjs --help
 ```
 
-## AI에 한 번 지시해서 실행하기
+## AI로 시작하는 세 단계
 
-터미널과 로컬 파일에 접근할 수 있는 AI 코딩 도구에서 저장소 루트를 열고, 아래 지시문의 경로를 바꿔 붙여 넣으세요.
+터미널과 로컬 파일에 접근할 수 있는 AI 도구를 사용하세요. 각 지시문을 따로 복사하고 경로, 페르소나 이름, 작성 조건을 바꾸세요.
 
-> AGENTS.md를 읽으세요. Novilict로 ./samples에서 demo라는 페르소나를 학습한 뒤, ./notes.md를 바탕으로 약 1,500자 분량의 영상 대본을 작성하세요. 명령을 실행하고 완성 파일의 경로를 알려 주세요.
+### 1. Novilict 설치
+
+```text
+Novilict를 설치해 주세요. https://github.com/Read7/Novilict.git 을 로컬에 복제하고, 이미 복제했다면 기존 사본을 사용하세요. AGENTS.md, bin/novilict.mjs, workflows/novilict.json이 있는지 확인하세요. 저장소 루트에서 `node bin/novilict.mjs --help`를 실행하고 설치 위치를 알려 주세요.
+```
+
+### 2. 샘플을 읽고 페르소나 학습
+
+```text
+Novilict의 AGENTS.md를 읽으세요. ./samples로 지정한 파일 하나 또는 해당 디렉터리의 지원되는 모든 텍스트를 읽고, demo라는 작가 페르소나를 학습시켜 주세요. 학습을 실행하고 사용할 수 있는지 확인해 주세요.
+```
+
+### 3. 페르소나로 글쓰기
+
+```text
+Novilict와 demo 페르소나로 약 1,500자 분량의 영상 대본을 작성해 주세요. ./notes.md를 자료로 사용하고 [작성 조건 입력]을 따르세요. 참고 링크도 제공하면 읽어 주세요. [선택 사항: URL] 작업을 실행하고 완성 파일 경로를 알려 주세요.
+```
 
 ## CLI 예시
 

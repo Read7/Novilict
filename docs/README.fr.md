@@ -14,11 +14,27 @@ cd Novilict
 node bin/novilict.mjs --help
 ```
 
-## Lancer le projet avec une seule instruction à l’IA
+## Démarrer avec l’IA en trois étapes
 
-Ouvrez la racine du dépôt dans un assistant de programmation ayant accès au terminal et aux fichiers locaux. Adaptez les chemins et collez cette instruction.
+Utilisez un assistant ayant accès au terminal et aux fichiers locaux. Copiez chaque instruction séparément, puis adaptez les chemins, le nom du profil et les consignes de rédaction.
 
-> Lis AGENTS.md. Utilise Novilict pour apprendre un profil nommé demo à partir de ./samples, puis rédige un script vidéo d’environ 1 500 mots à partir de ./notes.md. Exécute les commandes et indique le chemin du résultat.
+### 1. Installer Novilict
+
+```text
+Installe Novilict. Clone https://github.com/Read7/Novilict.git dans un dossier local ou utilise la copie existante. Vérifie la présence de AGENTS.md, bin/novilict.mjs et workflows/novilict.json. À la racine du dépôt, exécute `node bin/novilict.mjs --help`, puis indique le dossier d’installation.
+```
+
+### 2. Lire les exemples et apprendre un profil
+
+```text
+Lis le fichier AGENTS.md de Novilict. Analyse le fichier indiqué par ./samples ou tous les fichiers compatibles si ce chemin désigne un dossier. Lance l’apprentissage pour créer un profil d’auteur nommé demo et confirme qu’il est disponible.
+```
+
+### 3. Rédiger avec le profil
+
+```text
+Utilise Novilict et le profil demo pour écrire un script vidéo d’environ 1 500 mots. Appuie-toi sur ./notes.md, respecte [consignes de rédaction] et consulte les références web fournies [URL facultatives]. Lance la rédaction et donne le chemin du fichier final.
+```
 
 ## Exemples en ligne de commande
 

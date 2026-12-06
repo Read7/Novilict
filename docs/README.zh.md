@@ -14,11 +14,27 @@ cd Novilict
 node bin/novilict.mjs --help
 ```
 
-## 在 AI 中一条指令开始
+## 在 AI 中分三步使用
 
-用支持终端和本地文件的 AI 编程助手打开仓库根目录，粘贴下面的指令并替换路径。
+使用能操作终端和访问本地文件的 AI 助手。逐条复制下面的指令，替换示例中的路径、人格名称和写作要求。
 
-> 阅读 AGENTS.md。用 Novilict 从 ./samples 学习一个名为 demo 的人格，再根据 ./notes.md 写一篇约 1500 字的口播稿。执行命令并告诉我成品路径。
+### 1. 安装 Novilict
+
+```text
+帮我安装 Novilict。请把 https://github.com/Read7/Novilict.git 克隆到本地目录，如果已经克隆就使用现有副本。检查 AGENTS.md、bin/novilict.mjs 和 workflows/novilict.json 是否存在。从仓库根目录运行 `node bin/novilict.mjs --help` 验证 CLI，并告诉我安装位置。
+```
+
+### 2. 阅读样本并学习作者人格
+
+```text
+阅读 Novilict 的 AGENTS.md。用 Novilict 阅读并理解 ./samples 指定的单个文件或目录里所有受支持的文本，学习并创建一个名为「示例作者」的人格。请执行学习流程，完成后确认该人格可以使用。
+```
+
+### 3. 使用人格写作
+
+```text
+用 Novilict 和「示例作者」人格写一篇约 1500 字的口播稿。以 ./notes.md 为素材，遵循以下写作要求：[填写题目、用途和限制]。如我提供网页链接，也请读取并参考：[可选链接]。执行写作流程，并告诉我成品路径。
+```
 
 ## 命令行示例
 
