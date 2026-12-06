@@ -1,0 +1,28 @@
+{
+  "name": "novilict",
+  "private": true,
+  "type": "module",
+  "version": "0.2.0",
+  "license": "MIT",
+  "bin": {
+    "novilict": "bin/novilict.mjs"
+  },
+  "files": [
+    "bin",
+    "scripts",
+    "agents",
+    "config",
+    "skills",
+    "docs",
+    "workflows",
+    "AGENTS.md",
+    "README*.md"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "novilict": "node bin/novilict.mjs"
+  }
+}

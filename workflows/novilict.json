@@ -1,0 +1,17 @@
+{
+  "reception": "agents/reception.md",
+  "clerk": "agents/clerk.md",
+  "reader": "agents/reader.md",
+  "specialists": "agents/specialists.json",
+  "read": "skills/read-text/SKILL.md",
+  "profiler": "agents/profiler.md",
+  "build": "skills/build-persona/SKILL.md",
+  "writer": "agents/writer.md",
+  "write": "skills/write-text/SKILL.md",
+  "editor": "agents/editor.md",
+  "routes": {
+    "short": "阅读全文，观察每个段落与核心句。",
+    "medium": "按顺序通读全部正文，结合词频区分主题词与习惯，检查前后结构。",
+    "long": "只快查关键情节和结构证据，按证据列明未覆盖部分。"
+  }
+}

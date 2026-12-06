@@ -1,0 +1,11 @@
+{
+  "shortMax": 1200,
+  "mediumMax": 30000,
+  "novelShortMax": 20000,
+  "novelMediumMax": 80000,
+  "blockSize": 1800,
+  "sampleWidth": 200,
+  "mediumSamples": 5,
+  "longSamples": 12,
+  "topTerms": 18
+}

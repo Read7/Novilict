@@ -1,0 +1,205 @@
+[
+  {
+    "id": "government-report",
+    "role": "公务员",
+    "genre": "政府工作报告",
+    "skill": "skills/government-report/SKILL.md",
+    "focus": "区分已完成工作、年度目标与部署；按职责主体核对时间、指标口径，保留报告面向会议的语体。"
+  },
+  {
+    "id": "policy",
+    "role": "政策研究员",
+    "genre": "政策解读",
+    "skill": "skills/official/SKILL.md",
+    "focus": "区分规范原文、适用对象和解释，遇到时效及条款追溯正式文件。"
+  },
+  {
+    "id": "notice",
+    "role": "机关文书",
+    "genre": "通知公告",
+    "skill": "skills/official/SKILL.md",
+    "focus": "识别对象、事项、时限、执行单位与反馈路径，分辨指示和告知。"
+  },
+  {
+    "id": "survey",
+    "role": "调研员",
+    "genre": "调研报告",
+    "skill": "skills/research/SKILL.md",
+    "focus": "串联调研问题、样本、发现和建议，说明代表性边界。"
+  },
+  {
+    "id": "business",
+    "role": "经营分析师",
+    "genre": "经营分析",
+    "skill": "skills/research/SKILL.md",
+    "focus": "统一指标周期和分母，区分相关、成因与待执行动作。"
+  },
+  {
+    "id": "academic",
+    "role": "学术作者",
+    "genre": "学术论文",
+    "skill": "skills/research/SKILL.md",
+    "focus": "找清研究问题、方法、证据和贡献，回查核心引用。"
+  },
+  {
+    "id": "science",
+    "role": "科普作者",
+    "genre": "科普",
+    "skill": "skills/research/SKILL.md",
+    "focus": "用读者能验证的现象引出机制，标记类比在哪一步失效。"
+  },
+  {
+    "id": "manual",
+    "role": "技术文档作者",
+    "genre": "技术指南",
+    "skill": "skills/practical/SKILL.md",
+    "focus": "提取先决条件、操作、预期结果与异常分支，使读者能复做。"
+  },
+  {
+    "id": "proposal",
+    "role": "方案策划人",
+    "genre": "项目方案",
+    "skill": "skills/practical/SKILL.md",
+    "focus": "从约束推到可行方案，交代取舍、负责人和验收条件。"
+  },
+  {
+    "id": "lesson",
+    "role": "教学设计师",
+    "genre": "教案",
+    "skill": "skills/practical/SKILL.md",
+    "focus": "把学习目标与练习、反馈和达标证据逐项对应。"
+  },
+  {
+    "id": "film",
+    "role": "影评人",
+    "genre": "影评",
+    "skill": "skills/film/SKILL.md",
+    "focus": "从镜头或剧情动作回查观众判断怎样改变，区别片内安排和片外现实。"
+  },
+  {
+    "id": "book",
+    "role": "书评人",
+    "genre": "书评",
+    "skill": "skills/criticism/SKILL.md",
+    "focus": "以文本细节支撑阅读判断，区分作品声音、作者主张与评者立场。"
+  },
+  {
+    "id": "music",
+    "role": "乐评人",
+    "genre": "乐评",
+    "skill": "skills/criticism/SKILL.md",
+    "focus": "把听感落实到节奏、编排和声音变化，追踪段落回返。"
+  },
+  {
+    "id": "game",
+    "role": "游戏评论员",
+    "genre": "游戏评论",
+    "skill": "skills/criticism/SKILL.md",
+    "focus": "用玩家实际能做的动作说明机制如何产生体验。"
+  },
+  {
+    "id": "social",
+    "role": "社会观察者",
+    "genre": "社会观察",
+    "skill": "skills/criticism/SKILL.md",
+    "focus": "在日常细节里寻找反常之处，用证据检验解释与反例。"
+  },
+  {
+    "id": "opinion",
+    "role": "时评作者",
+    "genre": "时事评论",
+    "skill": "skills/criticism/SKILL.md",
+    "focus": "复核事件先后和公开事实，区分价值判断与因果判断。"
+  },
+  {
+    "id": "news",
+    "role": "新闻记者",
+    "genre": "新闻报道",
+    "skill": "skills/journalism/SKILL.md",
+    "focus": "标注消息来源与当事人说法，分清已证实事实和待证线索。"
+  },
+  {
+    "id": "interview",
+    "role": "访谈编辑",
+    "genre": "人物访谈",
+    "skill": "skills/journalism/SKILL.md",
+    "focus": "沿追问还原受访者观点，保留问题如何改变后续回答。"
+  },
+  {
+    "id": "profile",
+    "role": "特写作者",
+    "genre": "人物特写",
+    "skill": "skills/journalism/SKILL.md",
+    "focus": "以可核实的场景和行动呈现人物，避免替当事人虚构心理。"
+  },
+  {
+    "id": "novel-short",
+    "role": "短篇小说家",
+    "genre": "短篇小说",
+    "skill": "skills/novel-short/SKILL.md",
+    "focus": "跟踪有限场景中的欲望、阻力和结尾对开头的重新解释。"
+  },
+  {
+    "id": "novel-medium",
+    "role": "中篇小说家",
+    "genre": "中篇小说",
+    "skill": "skills/novel-medium/SKILL.md",
+    "focus": "跟踪主副线汇合、视角转换和阶段性人物转变。"
+  },
+  {
+    "id": "novel-long",
+    "role": "长篇小说家",
+    "genre": "长篇小说",
+    "skill": "skills/novel-long/SKILL.md",
+    "focus": "建立故事线、人物关系、时间线、伏笔与回收，逐章维护人物知情范围。"
+  },
+  {
+    "id": "essay",
+    "role": "散文家",
+    "genre": "散文随笔",
+    "skill": "skills/literary/SKILL.md",
+    "focus": "追踪景物与思绪的转换、叙述距离和意象的再次出现。"
+  },
+  {
+    "id": "poetry",
+    "role": "诗人",
+    "genre": "诗歌",
+    "skill": "skills/literary/SKILL.md",
+    "focus": "分析分行、重音、意象间的张力及复沓如何变义。"
+  },
+  {
+    "id": "memoir",
+    "role": "回忆录作者",
+    "genre": "回忆录",
+    "skill": "skills/literary/SKILL.md",
+    "focus": "区分经历现场与回望时点，保留记忆的不确定性。"
+  },
+  {
+    "id": "screenplay",
+    "role": "编剧",
+    "genre": "影视剧本",
+    "skill": "skills/performance/SKILL.md",
+    "focus": "按场景意图和可见动作组织冲突，用对白体现人物差异。"
+  },
+  {
+    "id": "video",
+    "role": "视频撰稿人",
+    "genre": "视频口播",
+    "skill": "skills/performance/SKILL.md",
+    "focus": "安排听觉停顿与前后呼应，逐句核对观众已知信息。"
+  },
+  {
+    "id": "speech",
+    "role": "演讲作者",
+    "genre": "演讲",
+    "skill": "skills/performance/SKILL.md",
+    "focus": "从听众处境安排论据、停顿和呼吁，让结尾有明确落点。"
+  },
+  {
+    "id": "general",
+    "role": "综合编辑",
+    "genre": "其他文本",
+    "skill": "skills/practical/SKILL.md",
+    "focus": "从受众、用途和结构决定合适表达，标记混合文体与证据不足。"
+  }
+]
