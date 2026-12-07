@@ -36,6 +36,9 @@ case 'writer':
 case 'editor':
   if(process.env.FAIL_EDIT) { console.error('模拟审稿失败');process.exit(1) }
   result='定稿'+d.chapter;break
+case 'fidelity':
+  if (d.attempt || !d.text) throw Error('事实检查缺稿')
+  result={ok:!process.env.REJECT_EDIT || !d.text.startsWith('定稿'),issues:[]};break
 case 'continuity': result='知道秘密的人和时间';break
 default: throw Error(r.stage)
 }
@@ -76,6 +79,14 @@ test('CLI 混合目录学习、分派、移库写作与失败隔离', t=>{
   env.FAIL_EDIT='yes'
   run(['write','--persona','tester','--prompt','写一段'],false)
   assert.deepEqual(readdirSync(products),[product])
+  delete env.FAIL_EDIT
+  env.REJECT_EDIT='yes'
+  run(['write','--persona','tester','--prompt','写一段影评','--style-candidates','2'])
+  const controlled=readdirSync(products).find(p=>p!==product)
+  assert.equal(readFileSync(join(products,controlled),'utf8'),'草稿1')
+  const evaluated=JSON.parse(run(['style-eval','tester','film',join(input,'分组','电影.md'),join(products,controlled)]))
+  assert.equal(evaluated.human.length,1)
+  assert.equal(evaluated.generated.length,1)
   const stages=readFileSync(trace,'utf8').trim().split('\n').map(s=>JSON.parse(s).stage)
   assert.ok(stages.includes('clerk') && stages.includes('continuity'))
 })

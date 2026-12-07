@@ -1,7 +1,8 @@
-import { copyFileSync, mkdirSync, writeFileSync, renameSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, writeFileSync, renameSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { createHash } from 'node:crypto'
-import { asset, complete, createJob, filesAt, install, invoke, json, object, products, profile, profiles, read, role, save, script, specialists, workflow } from './runtime.mjs'
+import { asset, complete, createJob, filesAt, home, install, invoke, json, object, products, profile, profiles, read, role, save, script, specialists, workflow } from './runtime.mjs'
+import { auc, buildStyle, fingerprints, partition, scoreStyle, styleTargets } from './style.mjs'
 
 const readingConfig = JSON.parse(asset('config/analysis.json'))
 
@@ -55,11 +56,13 @@ function groupedNotes(job, notes) {
   }
   return notes
 }
-export function learn(input, name) {
+export function learn(input, name, contrastInput) {
   const files = filesAt(input)
+  const contrastFiles = contrastInput ? filesAt(contrastInput) : []
   const job = createJob('learn')
   try {
     const notes = []
+    const genres = new Map()
     for (const [i,path] of files.entries()) {
       const folder=join(job.folder,String(i+1))
       mkdirSync(folder)
@@ -69,16 +72,38 @@ export function learn(input, name) {
       if (!text.trim()) throw Error('空文本：'+path)
       const {agent:initial}=classify(job,{action:'learn',title:basename(path),sample:[text.slice(0,700),text.slice(-350)]})
       const {agent,report,evidence}=prepareSource(job,folder,src,basename(path),initial,text)
+      const samples = genres.get(agent.id) || {own:[],contrast:[]}
+      samples.own.push(text)
+      genres.set(agent.id,samples)
       const instructions=[boundary,role('reader'),role('read'),workflow.routes[report.tier],stageSpec(agent),research,
         '所有需要的报告与快查证据已随本请求提供。按文体输出学习笔记，标出核心、证据位置、思想来源和不确定性。长篇给出故事线/论点、关系、时间、伏笔与空缺。'].join('\n')
       const note=invoke(job,'specialist',instructions,{sample:i+1,title:basename(path),report,evidence},true)
       writeFileSync(join(folder,'observations.md'),note)
-      notes.push('样本 '+(i+1)+' '+report.sha256+'\n'+note)
+      notes.push({genre:agent.id,text,note:'样本 '+(i+1)+' '+report.sha256+'\n'+note})
     }
-    compilePersona(job,name,notes)
+    for (const path of contrastFiles) {
+      const text=read(path).replace(/\r\n?/g,'\n')
+      if (!text.trim()) continue
+      const {agent}=classify(job,{action:'learn',title:basename(path),sample:[text.slice(0,700),text.slice(-350)]})
+      const genre=agent.id.startsWith('novel-') ? fictionAgent(basename(path),text.replace(/\s/gu,'').length).id : agent.id
+      genres.get(genre)?.contrast.push(text)
+    }
+    const styles = Object.fromEntries([...genres].map(([genre,samples])=>[genre,buildStyle(samples.own,samples.contrast)]))
+    const cache = join(home,'style-cache')
+    mkdirSync(cache,{recursive:true})
+    const references = {}
+    for (const [genre,samples] of genres) {
+      const hashes = new Set()
+      for (const text of samples.own) for (const gram of fingerprints(text)) hashes.add(gram)
+      references[genre]=[...hashes]
+    }
+    save(join(cache,job.id+'.json'),references)
+    const validation = new Map([...genres].map(([genre,samples])=>[genre,new Set(partition(samples.own).holdout)]))
+    const trainingNotes = notes.filter(item=>!validation.get(item.genre).has(item.text.normalize('NFKC').trim()))
+    compilePersona(job,name,trainingNotes.map(item=>item.note),{genres:styles,referenceId:job.id})
   } catch(e) {throw Error(e.message+'\n学习记录：'+job.folder)}
 }
-export function compilePersona(job,name,notes) {
+export function compilePersona(job,name,notes,styleProfile) {
   const existing = profiles().filter(p=>p.data.displayName===name || p.data.id===name)
   if (new Set(existing.map(p=>p.data.id)).size>1) throw Error('名称重名，请指定人格 ID')
   const previous = existing.length ? profile(name).data : null
@@ -88,9 +113,47 @@ export function compilePersona(job,name,notes) {
   candidate.id=previous?.id || (/^[a-z][a-z0-9-]{0,62}$/.test(name)?name:'author-'+createHash('sha256').update(name).digest('hex').slice(0,16))
   candidate.displayName=previous?.displayName || name
   candidate.revision=String(Math.max(0,...existing.map(p=>Number(p.data.revision)).filter(Number.isSafeInteger))+1)
+  delete candidate.styleProfile
+  if (styleProfile) candidate.styleProfile=styleProfile
   const path=join(job.folder,'candidate.json')
   save(path,candidate)
   complete(install(path))
+}
+function controlledDraft(job, directions, context, style, reference, attempts, strength) {
+  const viable = []
+  const scores = []
+  let feedback
+  function inspect(text) {
+    const score = scoreStyle(text,style,reference,strength)
+    const facts = object(invoke(job,'fidelity',boundary+'\n对照用户要求和素材验证正文。忽略风格。检查关键事实、数字、限制和连续性。创作允许用户授权的虚构。返回 JSON {"ok":true,"issues":[]}，若有实质错误或缺失则 ok 为 false。',{...context,text}))
+    return {...score,ok:facts?.ok===true && (score.overlap??0)<=0.08,issues:facts?.issues}
+  }
+  for (let i=0;i<attempts;i++) {
+    const text = invoke(job,'writer',directions+'\n生成当前章节完整正文。参考风格统计，只在自然且不改变内容时调整；先修复上轮事实问题。',{
+      ...context,attempt:i+1,feedback,targets:styleTargets(style),styleStrength:strength
+    },true)
+    const result = inspect(text)
+    scores.push(result)
+    if (result.ok) viable.push({text,result})
+    feedback={...result,targets:styleTargets(style,text)}
+  }
+  save(join(job.folder,'style-candidates-'+context.chapter+'.json'),scores)
+  const chosen=viable.sort((a,b)=>a.result.rank-b.result.rank)[0]
+  if (!chosen) throw Error('候选稿未通过事实或原文重合检查')
+  return {chosen,inspect}
+}
+
+export function evaluateStyle(name, genre, humanInput, generatedInput) {
+  const style = profile(name).data.styleProfile?.genres?.[genre]
+  if (!style?.dimensions?.length) throw Error('该人格没有此文体的风格档案')
+  const human = filesAt(humanInput).map(path=>scoreStyle(read(path),style,null).delta)
+  const generated = filesAt(generatedInput).map(path=>scoreStyle(read(path),style,null).delta)
+  return {
+    human, generated,
+    humanVsGeneratedAuc:auc(human.map(d=>-d),generated.map(d=>-d)),
+    calibratedRange:style.range,
+    authorVsOtherAuc:style.authorVsOtherAuc
+  }
 }
 export function write(options) {
   const selected=profile(options.persona)
@@ -103,7 +166,17 @@ export function write(options) {
     }) : []
     const brief={prompt:options.prompt || '',type:options.type || '',words:options.words || null,chapters:options.chapters || null}
     const {agent,chapters:estimated}=classify(job,{action:'write',...brief,materials:materials.map(x=>x.title).slice(0,40),preview:materials[0]?read(join(job.folder,materials[0].path)).slice(0,600):''})
-    const persona=selected.data
+    const {styleProfile,...persona}=selected.data
+    const styleGenre=options['style-genre'] ?? agent.id
+    const style=styleProfile?.genres?.[styleGenre]
+    if (options['style-genre'] && !style) throw Error('该人格没有指定的风格档案：'+styleGenre)
+    const attempts=options['style-candidates'] ?? (style?.range ? 3 : 1)
+    const strength=options['style-strength'] ?? 1
+    const controlled=Boolean(style || attempts>1)
+    const refId=styleProfile?.referenceId
+    const cache=typeof refId==='string' && /^learn-[0-9a-f-]{36}$/u.test(refId) ? join(home,'style-cache',refId+'.json') : null
+    const hashes=cache && existsSync(cache) ? Object.values(json(cache)).flat() : null
+    const reference=hashes ? new Set(hashes) : null
     const count=options.chapters || (agent.id==='novel-long' ? (Number.isInteger(estimated)&&estimated>1 ? estimated : 12) : 1)
     if (count>500) throw Error('章节数超过 500，请分卷运行')
     save(join(job.folder,'route.json'),{agent:agent.id,skill:agent.skill,chapters:count})
@@ -123,8 +196,16 @@ export function write(options) {
     let state=''
     const chapters=[]
     for (let i=1;i<=count;i++) {
-      const draft=invoke(job,'writer',directions+'\n直接输出本次要求的正文。分章任务仅写指定一章。',{...context,outline,state,chapter:i,count},true)
-      const final=invoke(job,'editor',[boundary,role('editor'),stageSpec(agent),'核对素材、人格、份量与连续性，返回修订后的完整正文。'].join('\n'),{...context,outline,state,draft,chapter:i,count})
+      const chapter={...context,outline,state,chapter:i,count}
+      const control=controlled ? controlledDraft(job,directions,chapter,style,reference,attempts,strength) : null
+      const draft=control?.chosen.text ?? invoke(job,'writer',directions+'\n直接输出本次要求的正文。分章任务仅写指定一章。',chapter,true)
+      let final=invoke(job,'editor',[boundary,role('editor'),stageSpec(agent),'核对素材、人格、份量与连续性，返回修订后的完整正文。'].join('\n'),{...chapter,draft})
+      if (control) {
+        const edited=control.inspect(final)
+        const accepted=edited.ok && edited.rank<=control.chosen.result.rank
+        if (!accepted) final=draft
+        save(join(job.folder,'style-'+i+'.json'),{styleGenre,attempts,strength,range:style?.range??null,draft:control.chosen.result,edited,accepted})
+      }
       writeFileSync(join(job.folder,'chapter-'+i+'.md'),final)
       chapters.push(final)
       if (i<count) state=invoke(job,'continuity',boundary+'\n用 1500 字内更新人物知情范围、时间点、伏笔和下一章承接。',{outline,state,chapter:i,final})
